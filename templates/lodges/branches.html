@@ -1,0 +1,48 @@
+{% extends 'lodges/base.html' %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+  <h2>Our Branches</h2>
+  <p class="text-muted">Explore our locations across Zimbabwe and find the perfect stay for your needs.</p>
+</div>
+
+<div class="grid">
+  {% for branch in branches %}
+    <div class="card">
+      {% if branch.photos.all %}
+        <div class="branch-carousel" style="width: 100%; height: 200px; margin: -2rem -2rem 1rem -2rem; overflow: hidden; border-radius: 12px 12px 0 0; position: relative;">
+          <img src="{{ branch.photos.first.image.url }}" alt="{{ branch.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+          {% if branch.photos.count > 1 %}
+            <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">
+              1/{{ branch.photos.count }}
+            </div>
+          {% endif %}
+        </div>
+      {% elif branch.photo %}
+        <div style="width: 100%; height: 200px; margin: -2rem -2rem 1rem -2rem; overflow: hidden; border-radius: 12px 12px 0 0;">
+          <img src="{{ branch.photo.url }}" alt="{{ branch.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      {% endif %}
+      <h3>{{ branch.name }}</h3>
+      <p style="margin-bottom: 1rem;"><strong>City:</strong> {{ branch.city }}</p>
+      {% if branch.phone %}
+        <p style="font-size: 0.9rem;">📞 {{ branch.phone }}</p>
+      {% endif %}
+      {% if branch.email %}
+        <p style="font-size: 0.9rem;">✉️ {{ branch.email }}</p>
+      {% endif %}
+      
+      <p class="text-muted" style="margin-top: 1rem; font-size: 0.9rem;">{{ branch.description|truncatewords:20 }}</p>
+      
+      <div class="actions">
+        <a href="/branches/{{ branch.pk }}/" class="btn btn-secondary" style="width: 100%;">View Rooms & Details</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+      <h3>No Branches Found</h3>
+      <p class="text-muted">We haven't listed any branches yet. Please check back later!</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

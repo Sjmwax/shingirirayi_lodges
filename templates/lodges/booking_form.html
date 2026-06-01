@@ -1,0 +1,66 @@
+{% extends 'lodges/base.html' %}
+
+{% block content %}
+<h2>Make a Booking</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-group">
+    <label for="{{ form.guest_name.id_for_label }}">Guest Name (Required)</label>
+    {{ form.guest_name }}
+    {% if form.guest_name.errors %}
+      <div class="errors">{{ form.guest_name.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="{{ form.email.id_for_label }}">Email (Required)</label>
+    {{ form.email }}
+    {% if form.email.errors %}
+      <div class="errors">{{ form.email.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="{{ form.phone.id_for_label }}">Phone (Optional)</label>
+    {{ form.phone }}
+    {% if form.phone.errors %}
+      <div class="errors">{{ form.phone.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="{{ form.branch.id_for_label }}">Branch (Optional)</label>
+    {{ form.branch }}
+    {% if form.branch.errors %}
+      <div class="errors">{{ form.branch.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="{{ form.room_type.id_for_label }}">Room Type (Optional)</label>
+    {{ form.room_type }}
+    {% if form.room_type.errors %}
+      <div class="errors">{{ form.room_type.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="{{ form.check_in.id_for_label }}">Check-In Date & Time (Required)</label>
+    {{ form.check_in }}
+    {% if form.check_in.errors %}
+      <div class="errors">{{ form.check_in.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="{{ form.check_out.id_for_label }}">Check-Out Date & Time (Required)</label>
+    {{ form.check_out }}
+    {% if form.check_out.errors %}
+      <div class="errors">{{ form.check_out.errors }}</div>
+    {% endif %}
+  </div>
+
+  <button type="submit">Submit Booking</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'lodges/base.html' %}
+
+{% block content %}
+<div class="booking-success">
+  <h2>Booking Received</h2>
+  <p class="success-message">Thank you <strong>{{ booking.guest_name }}</strong>. Your booking request has been received!</p>
+  
+  <div class="booking-details">
+    <h3>Booking Details</h3>
+    <div class="detail-group">
+      <p><strong>Guest Name:</strong> {{ booking.guest_name }}</p>
+      <p><strong>Email:</strong> {{ booking.email }}</p>
+      <p><strong>Phone:</strong> {{ booking.phone|default:"Not provided" }}</p>
+    </div>
+    
+    <div class="detail-group">
+      <p><strong>Branch:</strong> {{ booking.branch|default:"Not selected" }}</p>
+      <p><strong>Room Type:</strong> {{ booking.room_type|default:"Not selected" }}</p>
+    </div>
+    
+    <div class="detail-group">
+      <p><strong>Check-In:</strong> {{ booking.check_in|date:"M d, Y \a\t g:i A" }}</p>
+      <p><strong>Check-Out:</strong> {{ booking.check_out|date:"M d, Y \a\t g:i A" }}</p>
+    </div>
+  </div>
+  
+  <p class="contact-notice">We'll contact you at {{ booking.email }} to confirm your booking.</p>
+  <a href="{% url 'lodges:home' %}" class="btn">Return to Home</a>
+</div>
+
+{% endblock %}
